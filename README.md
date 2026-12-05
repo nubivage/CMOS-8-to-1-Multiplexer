@@ -33,6 +33,54 @@ The architecture uses three selection stages:
 2. Stage 2: Two 2:1 multiplexers select between the intermediate outputs.
 3. Stage 3: One 2:1 multiplexer generates the final output.
 
+## Truth Tables and Functional Verification
+
+### 1. Truth Table of a 2:1 Multiplexer
+
+The 2:1 multiplexer is the fundamental building block of the proposed 8:1 multiplexer. Its output is determined by the select signal S.
+
+| Select (S) | Input A | Input B | Output Y |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | X | 0 |
+| 0 | 1 | X | 1 |
+| 1 | X | 0 | 0 |
+| 1 | X | 1 | 1 |
+
+Boolean expression:
+
+Y = S̅A + SB
+
+Here, X represents a don't-care input.
+
+### 2. Truth Table of an 8:1 Multiplexer
+
+The 8:1 multiplexer uses three select signals (S2, S1 and S0) to select one of eight data inputs (D0–D7) and transfer it to the output Y.
+
+| S2 | S1 | S0 | Selected Input as Output | Path through the tree |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | D0 | A0 → B0 → Y |
+| 0 | 0 | 1 | D1 | A0 → B0 → Y |
+| 0 | 1 | 0 | D2 | A1 → B0 → Y |
+| 0 | 1 | 1 | D3 | A1 → B0 → Y |
+| 1 | 0 | 0 | D4 | A2 → B1 → Y |
+| 1 | 0 | 1 | D5 | A2 → B1 → Y |
+| 1 | 1 | 0 | D6 | A3 → B1 → Y |
+| 1 | 1 | 1 | D7 | A3 → B1 → Y |
+
+### 3. Boolean Expression
+
+The Boolean expression for the 8:1 multiplexer is:
+
+Y = S̅2S̅1S̅0D0 + S̅2S̅1S0D1 + S̅2S1S̅0D2 + S̅2S1S0D3 + S2S̅1S̅0D4 + S2S̅1S0D5 + S2S1S̅0D6 + S2S1S0D7
+
+### 4. Functional Verification
+
+The circuit functionality is verified by applying different combinations of select signals and checking whether the corresponding data input appears at the output.
+
+All eight possible select combinations, ranging from 000 to 111, are considered during transient simulation.
+
+The simulated output is compared against the expected truth table to verify correct input selection.
+
 **Total transistor count: 34**
 
 - 28 transistors in 14 transmission gates.
@@ -87,7 +135,6 @@ Simulation waveforms and numerical performance results will be included in the `
 ## Authors
 
 Sonali Kumari
-
 Vellore Institute of Technology, Vellore
 
 ## Acknowledgements
