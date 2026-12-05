@@ -126,7 +126,6 @@ Simulation waveforms and numerical performance results will be included in the `
 
 ## Future Scope
 
-- Transistor sizing optimization.
 - Physical layout implementation.
 - Design Rule Check (DRC) and Layout Versus Schematic (LVS) verification.
 - PVT corner and Monte Carlo analysis.
